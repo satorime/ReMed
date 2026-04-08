@@ -8,15 +8,44 @@
 // ============================================================
 
 const https = require('https');
+const fs    = require('fs');
+const path  = require('path');
 
-// ─── Config (pulled from .env values) ────────────────────────
-const API_KEY    = 'AIzaSyDDawEoy1FDE1ajetQSHXRwU4wGLSODzzQ';
-const PROJECT_ID = 'medicare-reminder-d217d';
+// ─── Load .env manually (no dotenv dependency needed) ────────
+function loadEnv() {
+  const envPath = path.resolve(__dirname, '../.env');
+  if (!fs.existsSync(envPath)) return {};
+  return Object.fromEntries(
+    fs.readFileSync(envPath, 'utf8')
+      .split('\n')
+      .filter((l) => l.includes('=') && !l.trim().startsWith('#'))
+      .map((l) => {
+        const [k, ...v] = l.split('=');
+        return [k.trim(), v.join('=').trim().replace(/^["']|["']$/g, '')];
+      })
+  );
+}
+const env = loadEnv();
 
-// ─── Admin credentials (override via CLI args) ────────────────
-const ADMIN_EMAIL    = process.argv[2] ?? 'admin@remed.com';
-const ADMIN_PASSWORD = process.argv[3] ?? 'Admin@1234';
+// ─── Config (read from .env) ──────────────────────────────────
+const API_KEY    = env.EXPO_PUBLIC_FIREBASE_API_KEY;
+const PROJECT_ID = env.EXPO_PUBLIC_FIREBASE_PROJECT_ID;
+
+if (!API_KEY || !PROJECT_ID) {
+  console.error('✗ Missing EXPO_PUBLIC_FIREBASE_API_KEY or EXPO_PUBLIC_FIREBASE_PROJECT_ID in .env');
+  process.exit(1);
+}
+
+// ─── Admin credentials (pass via CLI args) ────────────────────
+const ADMIN_EMAIL    = process.argv[2];
+const ADMIN_PASSWORD = process.argv[3];
 const ADMIN_NAME     = process.argv[4] ?? 'Admin';
+
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('Usage: node scripts/seed-admin.js <email> <password> [name]');
+  console.error('Example: node scripts/seed-admin.js admin@remed.com MySecurePass123! "Admin"');
+  process.exit(1);
+}
 
 // ─── Helpers ─────────────────────────────────────────────────
 

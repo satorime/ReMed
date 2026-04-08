@@ -25,6 +25,7 @@ web-build/
 .env.development
 .env.staging
 .env.production
+.env*.local
 # Keep the example as a template for contributors
 !.env.example
 
@@ -34,6 +35,30 @@ GoogleService-Info.plist
 firebase-debug.log
 firestore-debug.log
 firebase.json.backup
+# Firebase Admin SDK service account keys (contain private keys)
+*-service-account.json
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+firebase-adminsdk*.json
+
+# ─── Seed / Dev Scripts (contain hardcoded credentials) ──────
+scripts/seed-admin.js
+
+# ─── EAS / Expo Credentials ──────────────────────────────────
+credentials.json
+eas-credentials.json
+.expo-shared/
+# Keystore passwords and signing configs
+keystore.properties
+release.keystore
+debug.keystore
+upload-keystore.jks
+
+# ─── Certificates & Private Keys ─────────────────────────────
+*.pem
+*.cert
+*.crt
+*.der
 
 # ─── TypeScript ──────────────────────────────────────────────
 *.tsbuildinfo
