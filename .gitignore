@@ -1,0 +1,77 @@
+# ─── Dependencies ────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ─── Expo ────────────────────────────────────────────────────
+.expo/
+dist/
+web-build/
+
+# ─── EAS / Builds ────────────────────────────────────────────
+# Local EAS build artifacts
+*.apk
+*.aab
+*.ipa
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# ─── Environment / Secrets ───────────────────────────────────
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+# Keep the example as a template for contributors
+!.env.example
+
+# ─── Firebase ────────────────────────────────────────────────
+google-services.json
+GoogleService-Info.plist
+firebase-debug.log
+firestore-debug.log
+firebase.json.backup
+
+# ─── TypeScript ──────────────────────────────────────────────
+*.tsbuildinfo
+
+# ─── Native (if ejecting from Expo managed) ──────────────────
+android/
+ios/
+
+# ─── Metro bundler ───────────────────────────────────────────
+.metro-health-check*
+
+# ─── OS generated ────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ─── Editors ─────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Logs ────────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# ─── Test / Coverage ─────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── Misc ────────────────────────────────────────────────────
+*.orig
